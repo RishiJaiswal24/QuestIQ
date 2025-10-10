@@ -309,7 +309,7 @@ export default function QuizPlayer() {
             />
             {!isFinished ? (
                 <>
-                    <div className="w-1/2 mx-auto mt-12 border-2 border-gray-800 p-8 rounded-2xl shadow-lg">
+                    <div className="w-[98vw] md:w-1/2 mx-auto mb-6 mt-12 border-2 border-gray-800 p-8 rounded-2xl shadow-lg">
                         <div className="mb-6">
                             <div className="flex justify-between text-sm font-medium mb-1">
                                 <span>Quiz Timer:</span>
