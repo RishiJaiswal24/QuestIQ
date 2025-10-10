@@ -1,5 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import { Inter } from "next/font/google"
+import SessionWrapper from "./components/SessionWrapper";
+import { QuizProvider } from "./context/QuizContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,10 +24,24 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950 text-white`}
       >
-        {children}
+        <SessionWrapper>
+          <QuizProvider>
+            <Navbar />
+            <div className="">
+              {children}
+            </div>
+            <Footer />
+          </QuizProvider>
+        </SessionWrapper>
       </body>
     </html>
   );
