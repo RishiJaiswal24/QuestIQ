@@ -242,7 +242,7 @@ const Page = () => {
         theme="dark"
         transition={Bounce}
       />
-      <h1 className="text-center my-6 text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r bg-whiteAAAAA">
+      <h1 className="text-center my-6 text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r bg-white">
         Welcome to your Dashboard
       </h1>
 
