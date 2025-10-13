@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🧠 QuestIQ – Discover, Learn & Challenge Yourself  
 
-## Getting Started
+**QuestIQ** is an **AI-powered quiz platform** built with the **MERN stack**, **Next.js**, and **Tailwind CSS**.  
+It transforms learning into an engaging and personalized experience — where users can **generate intelligent quizzes instantly**, test their knowledge, and track their progress effortlessly.  
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Features  
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- 🧩 **AI-Generated Quizzes** – Dynamic quiz creation using **OpenRouter** for intelligent question generation  
+- 👤 **User Authentication** – Secure login & signup powered by **NextAuth**  
+- 📚 **Topic-Based Selection** – Choose your preferred domain and generate tailored quizzes  
+- 📝 **Mixed Question Types** – Includes both multiple-choice and subjective questions  
+- 💾 **Performance History** – Automatically save and review your past quiz data  
+- ⚡ **Minimal & Responsive UI** – Built with **Tailwind CSS** for a smooth, fast experience  
+- ☁️ **MongoDB Integration** – Stores user data, quiz history, and results securely  
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧪 Try It Out  
 
-## Learn More
+🎯 Explore the live demo here:  
+👉 [QuestIQ on Vercel](https://quest-iq-delta.vercel.app/)  
 
-To learn more about Next.js, take a look at the following resources:
+You can:  
+- Create an account using your email  
+- Select a quiz domain (e.g., AI, Web Dev, Science, etc.)  
+- Instantly generate and attempt quizzes  
+- View your saved quiz history anytime  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Tech Stack  
 
-## Deploy on Vercel
+| Layer | Technologies Used |
+|:------|:------------------|
+| **Frontend** | Next.js, React, Tailwind CSS |
+| **Backend** | Node.js, Express, Next.js API Routes |
+| **Database** | MongoDB (Mongoose) |
+| **Authentication** | NextAuth |
+| **AI Integration** | OpenRouter API for quiz generation |
+| **Deployment** | Vercel |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎯 Vision Behind QuestIQ  
+
+> _“Learning should be smart, not hard.”_  
+
+QuestIQ aims to merge **AI, creativity, and education** into one unified experience.  
+It’s designed for learners who want to challenge themselves intelligently — whether they’re preparing for exams, brushing up on skills, or simply exploring curiosity.  
+
+By combining adaptive quiz generation with an elegant interface, QuestIQ makes **learning engaging, data-driven, and fun**.  
+
+---
+
+## ❤️ Built with Passion  
+
+QuestIQ is a project driven by curiosity and the desire to **make self-learning more interactive and personalized**.  
+It represents hands-on exploration of:  
+- Full-stack web development  
+- AI-powered content generation  
+- Scalable data handling with MongoDB  
+- Authentication and user session management  
+
+---
+
+## 🌍 Live Demo  
+
+👉 [QuestIQ on Vercel](https://quest-iq-delta.vercel.app/)  
+
+---
+
+## 👨‍💻 Author  
+
+Developed by **[Rishi Jaiswal](https://github.com/RishiJaiswal24)**  
+- [LinkedIn](https://www.linkedin.com/in/rishi-jaiswal-037615229/)  
+- [Resume](https://drive.google.com/file/d/1Rp687oUHlYFH12J9RGrJB_6Y1gTkCKDT/view)  
+
+---
+
+## 💡 Future Enhancements  
+
+- 🧮 Add leaderboard and scoring analytics  
+- 📊 Enable quiz sharing and competitive modes  
+- 🧠 Integrate adaptive difficulty using AI feedback  
+- 🔔 Add notifications for daily challenges  
