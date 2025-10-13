@@ -172,7 +172,7 @@ export default function Home() {
         <div className="flex gap-4 items-end">
           <h1 className="font-bold text-2xl">Quizzes That Entertain and Prepare</h1>
           <div className="hidden md:block bg-gray-800 p-2 py-1 hover:underline text-gray-300 cursor-pointer rounded-full text-sm">
-            what is this?
+            <Link href="/about">what is this?</Link>
           </div>
         </div>
 
