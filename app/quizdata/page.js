@@ -12,11 +12,26 @@ export default function YourHistory() {
   const session = useSession();
 
   useEffect(() => {
-    // If no quiz data (user refreshed or came directly), redirect
+  const description =
+    "View detailed quiz data and performance insights on QuestIQ. Analyze your answers, understand your strengths, and keep improving with every challenge.";
+
+  let meta = document.querySelector('meta[name="description"]');
+  if (meta) {
+    meta.setAttribute("content", description);
+  } else {
+    meta = document.createElement("meta");
+    meta.name = "description";
+    meta.content = description;
+    document.head.appendChild(meta);
+  }
+
+  document.title = "Quiz Data – QuestIQ";
+}, []);
+
+
+  useEffect(() => {
     if (!quizData) {
       router.push("/");
-    } else {
-      console.log("Received quiz data:", quizData);
     }
   }, [quizData, router]);
 

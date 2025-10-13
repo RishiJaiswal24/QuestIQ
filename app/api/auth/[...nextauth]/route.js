@@ -32,7 +32,7 @@ export const authOptions = {
         const user = await User.findOne({ email: credentials.email });
         if (!user) return null;
 
-        // ⚠️ Replace with bcrypt.compare in production
+        
         if (user.password !== credentials.password) return null;
 
         return {
@@ -60,7 +60,6 @@ export const authOptions = {
   ],
 
   callbacks: {
-    // Handle DB save for OAuth users
     async signIn({ user, account }) {
       if (account.provider === "github" || account.provider === "google") {
         await connectDB();
@@ -72,7 +71,7 @@ export const authOptions = {
           dbUser = new User({
             email: user.email,
             username: user.email.split("@")[0],
-            password: "", // empty since OAuth users don’t use password
+            password: "",
           });
           await dbUser.save();
         }
@@ -85,14 +84,12 @@ export const authOptions = {
     },
 
     async jwt({ token, user }) {
-      // Runs only on sign in
       if (user) {
         token.id = user.id ?? uuidv4();
         token.role = user.role ?? "user";
         token.email = user.email ?? null;
       }
 
-      // Always fetch latest username from DB
       if (token.email) {
         await connectDB();
         const dbUser = await User.findOne({ email: token.email });

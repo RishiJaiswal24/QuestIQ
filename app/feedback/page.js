@@ -1,5 +1,3 @@
-// import React from 'react'
-// import FeedbackPage from '../models/FeedbackPage';
 import React from "react";
 import FeedbackPage from "../components/FeedbackPage";
 const Page = () => {
@@ -13,6 +11,6 @@ const Page = () => {
 export default Page
 
 export const metadata = {
-  title: "Feedback – Fan Pulse",
-  description: "Share your thoughts and suggestions to help improve Fan Pulse. Your feedback supports the growth of creators and enhances the platform experience.",
+  title: "Feedback – QusetIQ",
+  description: "Share your thoughts and suggestions to help improve QusetIQ . Your feedback supports the growth of creators and enhances the platform experience.",
 };

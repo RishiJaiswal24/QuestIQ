@@ -17,10 +17,6 @@ export async function POST(req) {
             return NextResponse.json({ message: "Invalid quiz data" }, { status: 400 });
         }
 
-        console.log("📧 Email:", email);
-        console.log("📝 Number of questions:", quiz.length);
-        console.log("⚙️ Metadata:", metadata);
-
         const isValidQuiz = quiz.every(q => 
             q.question && 
             q.correctAnswer && 
@@ -29,14 +25,13 @@ export async function POST(req) {
         );
 
         if (!isValidQuiz) {
-            console.error("❌ Invalid quiz structure:", quiz);
+            console.error("Invalid quiz structure:", quiz);
             return NextResponse.json({ 
                 message: "Quiz data structure is invalid",
                 error: "Each question must have: question, correctAnswer, and status"
             }, { status: 400 });
         }
 
-        // Create new quiz document
         const newQuiz = await Quiz.create({
             email,
             quizTakenAt: new Date(),

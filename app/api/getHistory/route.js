@@ -7,7 +7,6 @@ export async function GET(req) {
   try {
     const session = await getServerSession(authOptions);
 
-    console.log("Session in getHistory route:", session);
 
     if (!session?.user?.email) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {

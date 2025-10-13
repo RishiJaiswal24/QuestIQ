@@ -16,6 +16,23 @@ const Page = () => {
   const [loading, setLoading] = useState(true)
   const [history, setHistory] = useState([])
 
+  useEffect(() => {
+    document.title = "Dashboard – QuestIQ";
+
+    const description =
+      "Access your personalized dashboard on QuestIQ. View stats, track progress, and manage your quiz activity all in one place.";
+
+    let meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute("content", description);
+    } else {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      meta.content = description;
+      document.head.appendChild(meta);
+    }
+  }, []);         
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -225,19 +242,19 @@ const Page = () => {
         theme="dark"
         transition={Bounce}
       />
-      <h1 className="text-center my-6 text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-500">
+      <h1 className="text-center my-6 text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r bg-whiteAAAAA">
         Welcome to your Dashboard
       </h1>
 
       <div className="md:w-3/4 w-[90vw] mx-auto  my-10 grid gap-6">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-gradient-to-br from-purple-600 to-blue-500 text-white rounded-2xl p-5 shadow-md text-center">
+          <div className="bg-gray-900 rounded-2xl p-5 shadow-md text-center">
             <h2 className="text-lg font-semibold">Quizzes Attempted</h2>
             <p className="text-3xl font-bold mt-2">{history.length}</p>
-          </div>
+           </div>
 
-          <div className="bg-gradient-to-br from-pink-500 to-orange-400 text-white rounded-2xl p-5 shadow-md text-center">
+          <div className=" bg-gray-900 rounded-2xl p-5 shadow-md text-center">
             <h2 className="text-lg font-semibold">Average Score</h2>
             <p className="text-3xl font-bold mt-2">{avgScore}%</p>
           </div>
@@ -285,8 +302,7 @@ const Page = () => {
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="text-white bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl 
-                focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800  
+                className="bg-blue-500 hover:bg-blue-600
                 text-center px-6 py-2 rounded-2xl font-bold cursor-pointer transition"
               >
                 Save Changes
@@ -300,8 +316,7 @@ const Page = () => {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               type="button"
-              className="text-white bg-gradient-to-br from-yellow-500 to-orange-400 hover:bg-gradient-to-bl 
-              focus:ring-4 focus:outline-none focus:ring-yellow-300 dark:focus:ring-yellow-800  
+              className="bg-yellow-600 hover:bg-yellow-700
               text-center w-full sm:w-1/2 p-2 rounded-2xl font-bold cursor-pointer transition"
               onClick={handleSoftDelete}
             >
@@ -310,8 +325,7 @@ const Page = () => {
 
             <button
               type="button"
-              className="text-white bg-gradient-to-br from-red-600 to-red-400 hover:bg-gradient-to-bl 
-              focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800  
+              className="bg-red-600 hover:bg-red-700
               text-center w-full sm:w-1/2 p-2 rounded-2xl font-bold cursor-pointer transition"
               onClick={handleDelete}
             >
@@ -352,7 +366,7 @@ const Page = () => {
                 </li>)
               })}
             </ul>
-            <button onClick={() => { router.push("/history") }} className="mt-4 w-full text-center bg-gradient-to-r from-purple-600 to-blue-500 text-white p-2 rounded-xl font-semibold hover:opacity-90 transition">
+            <button onClick={() => { router.push("/history") }} className="mt-4 w-full text-center bg-blue-500 hover:bg-blue-600 cursor-pointer p-2 rounded-xl font-semibold hover:opacity-90 transition">
               View Full History
             </button></>)}
 

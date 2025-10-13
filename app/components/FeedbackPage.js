@@ -93,7 +93,7 @@ const Page = () => {
                                             name="feedback"
                                             value={feedbackform.feedback}
                                             onChange={handlechange}
-                                            placeholder="Write your feedback for Fan Pulse..."
+                                            placeholder="Write your feedback for QusetIQ..."
                                         />
                                         <button
                                             type="button"

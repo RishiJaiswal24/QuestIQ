@@ -10,6 +10,24 @@ const Page = () => {
   const router = useRouter();
 
   useEffect(() => {
+    const description =
+      "Log in to your QuestIQ account to continue your learning journey. Access personalized quizzes, track your progress, and challenge your friends.";
+
+    let meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute("content", description);
+    } else {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      meta.content = description;
+      document.head.appendChild(meta);
+    }
+
+    document.title = "Login – QuestIQ";
+  }, []);
+
+
+  useEffect(() => {
     document.title = "Login – QuestIQ";
     if (session) {
       router.push("/");
@@ -130,7 +148,7 @@ const Page = () => {
 
             <div className="flex flex-col gap-3">
               <button
-                className="flex items-center justify-center gap-3 bg-white text-gray-800 px-6 py-3 rounded-xl font-medium shadow-md hover:bg-gray-200 transition w-full"
+                className="cursor-pointer flex items-center justify-center gap-3 bg-white text-gray-800 px-6 py-3 rounded-xl font-medium shadow-md hover:bg-gray-200 transition w-full"
               >
                 <img
                   src="https://www.svgrepo.com/show/355037/google.svg"
@@ -142,7 +160,7 @@ const Page = () => {
 
               <button
                 onClick={handleGithubLogin}
-                className="flex items-center justify-center gap-3 bg-white text-gray-800 px-6 py-3 rounded-xl font-medium shadow-md hover:bg-gray-200 transition w-full"
+                className="cursor-pointer flex items-center justify-center gap-3 bg-white text-gray-800 px-6 py-3 rounded-xl font-medium shadow-md hover:bg-gray-200 transition w-full"
               >
                 <img
                   src="https://www.svgrepo.com/show/512317/github-142.svg"
@@ -154,7 +172,7 @@ const Page = () => {
 
               <button
                 onClick={handleGuestLogin}
-                className="flex items-center justify-center gap-3 bg-gradient-to-r from-purple-600 to-blue-500 text-white px-6 py-3 rounded-xl font-medium shadow-md hover:opacity-90 transition w-full"
+                className="cursor-pointer flex items-center justify-center gap-3 bg-gradient-to-r from-purple-600 to-blue-500 text-white px-6 py-3 rounded-xl font-medium shadow-md hover:opacity-90 transition w-full"
               >
                 <svg
                   className="h-6 w-6 text-white"

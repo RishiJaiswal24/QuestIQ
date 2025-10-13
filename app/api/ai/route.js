@@ -3,7 +3,7 @@ import OpenAI from 'openai';
 
 const openai = new OpenAI({
     baseURL: 'https://openrouter.ai/api/v1',
-    apiKey: process.env.OPEN_ROUTER_API, // must be set in .env.local
+    apiKey: process.env.OPEN_ROUTER_API,
     defaultHeaders: {
         'HTTP-Referer': 'http://localhost:3000',
         'X-Title': 'MyNextApp',
@@ -13,7 +13,7 @@ const openai = new OpenAI({
 export async function POST(request) {
     try {
         const body = await request.json();
-        const userMessage = body.message; // e.g. "Generate 5 easy MCQs on History"
+        const userMessage = body.message;
         const history = body.history || [];
 
         if (!userMessage) {

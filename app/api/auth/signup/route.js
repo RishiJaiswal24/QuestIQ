@@ -16,7 +16,6 @@ export async function POST(req) {
       );
     }
 
-    // Check existing user
     let user = await User.findOne({ email });
 
     if (user && user.isVerified) {
@@ -26,17 +25,14 @@ export async function POST(req) {
       );
     }
 
-    // Generate OTP
     const otp = Math.floor(100000 + Math.random() * 900000);
 
     if (user && !user.isVerified) {
-      // Update unverified user
       user.username = username;
       user.password = password;
       user.otp = otp;
       await user.save();
     } else {
-      // Create new user
       user = new User({
         username,
         email,
@@ -47,7 +43,6 @@ export async function POST(req) {
       await user.save();
     }
 
-    // Send OTP email
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {

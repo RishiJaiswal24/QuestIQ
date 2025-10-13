@@ -5,11 +5,11 @@ const UserSchema = new Schema(
   {
     name: { type: String },
     username: { type: String, required: true },
-    password: { type: String }, // still storing for future login
+    password: { type: String }, 
     email: { type: String, required: true, unique: true },
     profilepic: { type: String },
     isVerified: { type: Boolean, default: false },
-    otp: { type: String }, // store OTP hash instead of plain text
+    otp: { type: String },
     otpExpiry: { type: Date },
   },
   { timestamps: true }

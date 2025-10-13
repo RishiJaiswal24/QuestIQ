@@ -11,7 +11,6 @@ const Navbar = () => {
   const dropdownRef = useRef(null);
   const pathname = usePathname();
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -22,16 +21,14 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Detect route change via pathname change
   useEffect(() => {
     setLoading(true);
-    const timer = setTimeout(() => setLoading(false), 400); // short delay for smoothness
+    const timer = setTimeout(() => setLoading(false), 400);
     return () => clearTimeout(timer);
   }, [pathname]);
 
   return (
     <>
-      {/* Top loading bar */}
       {loading && (
         <div className="fixed top-0 left-0 w-full h-[3px] bg-blue-500 animate-pulse z-50"></div>
       )}
@@ -87,23 +84,26 @@ const Navbar = () => {
                           Home
                         </Link>
                       </li>
-                      <li>
-                        <Link
-                          href="/dashboard"
-                          className="block px-4 font-semibold py-2 hover:bg-gray-200"
-                        >
-                          Dashboard
-                        </Link>
-                      </li>
+
                       {session.user.role !== "guest" && (
-                        <li>
-                          <Link
-                            href="/history"
-                            className="block px-4 font-semibold py-2 hover:bg-gray-200"
-                          >
-                            History
-                          </Link>
-                        </li>
+                        <>
+                          <li>
+                            <Link
+                              href="/dashboard"
+                              className="block px-4 font-semibold py-2 hover:bg-gray-200"
+                            >
+                              Dashboard
+                            </Link>
+                          </li>
+                          <li>
+                            <Link
+                              href="/history"
+                              className="block px-4 font-semibold py-2 hover:bg-gray-200"
+                            >
+                              History
+                            </Link>
+                          </li>
+                        </>
                       )}
                       <li>
                         <Link

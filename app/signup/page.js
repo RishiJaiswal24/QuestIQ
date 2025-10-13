@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast, Bounce } from "react-toastify";
 import Link from "next/link";
@@ -8,10 +8,26 @@ const SignUpPage = () => {
   const router = useRouter();
   const [form, setForm] = useState({ username: "", email: "", password: "", confirmPassword: "" });
   const [loading, setLoading] = useState(false);
-
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
+
+  useEffect(() => {
+    const description =
+      "Join QuestIQ today and start your journey of discovery! Create an account to explore interactive quizzes, test your knowledge, and challenge your friends.";
+
+    let meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute("content", description);
+    } else {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      meta.content = description;
+      document.head.appendChild(meta);
+    }
+
+    document.title = "Sign Up – QuestIQ";
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

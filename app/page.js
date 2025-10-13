@@ -3,7 +3,6 @@ import { useRef, useState, useEffect } from "react";
 import D3WordCloud from "react-d3-cloud";
 import Link from "next/link";
 
-// Mock session hook for demo
 const useSession = () => {
   return { data: { user: { role: "user" } } };
 };
@@ -121,12 +120,11 @@ export default function Home() {
     return Math.log2(word.value) * 3 + 16;
   };
 
-  // Mobile font size mapper (slightly smaller)
+  // Mobile font size mapper
   const mobileFontSizeMapper = (word) => {
     return Math.log2(word.value) * 2.5 + 12;
   };
 
-  // Desktop handlers
   const handleWordMouseOver = (event, d) => {
     const element = event.target;
     element.style.cursor = "pointer";
@@ -159,7 +157,7 @@ export default function Home() {
     }
   };
 
-  // Mobile handlers (no hover effect, just click)
+  // Mobile handlers 
   const handleMobileWordClick = (event, d) => {
     window.location.href = `/quizBuilder?topic=${d.text}`;
   };

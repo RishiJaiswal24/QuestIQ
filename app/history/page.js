@@ -12,6 +12,24 @@ export default function HistoryPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    document.title = "History – QuestIQ";
+
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Review your past quizzes, track your progress, and see how your knowledge has evolved over time on QuestIQ."
+      );
+    } else {
+      const meta = document.createElement("meta");
+      meta.name = "description";
+      meta.content =
+        "Review your past quizzes, track your progress, and see how your knowledge has evolved over time on QuestIQ.";
+      document.head.appendChild(meta);
+    }
+  }, []);
+
+  useEffect(() => {
     const fetchHistory = async () => {
       if (!session?.user?.email) return;
       try {
@@ -27,11 +45,6 @@ export default function HistoryPage() {
     };
     fetchHistory();
   }, [session]);
-
-  useEffect(() => {
-    console.log("data recived from database : ", history);
-  }, [history])
-
 
   if (loading) {
     return (
@@ -68,7 +81,7 @@ export default function HistoryPage() {
             </button>
           </div>
         ) : (
-          
+
           <div className="grid grid-cols-1 gap-6">
             {history.map((item, index) => {
               const correctAnswers = item.questions.filter(
@@ -133,3 +146,4 @@ export default function HistoryPage() {
     </>
   );
 }
+

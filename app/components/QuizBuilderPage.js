@@ -17,7 +17,6 @@ export default function QuizBuilder() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Quiz Data:", quiz);
         router.push(
             `/quiz?topic=${quiz.topic}&difficulty=${quiz.difficulty}&type=${quiz.type}&timer=${quiz.timer}&noOfQuestion=${quiz.questions}`
         );

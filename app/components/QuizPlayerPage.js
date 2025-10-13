@@ -29,11 +29,6 @@ export default function QuizPlayer() {
         skipped: 0,
     });
 
-    useEffect(() => {
-        console.log("Updated history:", history);
-    }, [history]);
-
-
     const chartCreation = [
         { name: "Correct", value: resultStats.correct },
         { name: "Incorrect", value: resultStats.incorrect },
@@ -196,8 +191,6 @@ export default function QuizPlayer() {
 
         setQuizData(currentQuiz)
 
-        console.log("history stored to local", history);
-
         const userEmail = session?.data?.user?.email;
 
         if (userEmail) {
@@ -207,7 +200,6 @@ export default function QuizPlayer() {
                 metadata: { topic, difficulty, type },
             }
 
-            try {
                 const res = await fetch("/api/saveHistory", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -217,13 +209,9 @@ export default function QuizPlayer() {
                     throw new Error(`Failed to save : ${res.status}`)
                 }
                 const result = await res.json();
-            } catch (error) {
-                console.log("Failed to save quiz: ", error);
-            }
+            
         }
-        else {
-            console.log("Guest or non loggedin user so no data saved");
-        }
+        
     };
 
     const formatTime = (seconds) => {
@@ -259,7 +247,6 @@ export default function QuizPlayer() {
         return () => clearInterval(imageInterval);
     }, []);
 
-    // loading screen
     if (loading) {
         return (
             <div className="mx-auto mt-12 p-8 text-center">
@@ -278,7 +265,6 @@ export default function QuizPlayer() {
         );
     }
 
-    // problem loading
     if (!loading && questions.length === 0 && !isFinished) {
         return (
             <div className="flex items-center justify-center min-h-[89vh] px-4">
@@ -325,12 +311,10 @@ export default function QuizPlayer() {
                             </div>
                         </div>
 
-                        {/* Question */}
                         <h2 className="text-xl font-bold mb-6">
                             Q{current + 1}. {questions[current]?.text || "Untitled Question"}
                         </h2>
 
-                        {/* Options */}
                         <div className="space-y-3 mb-6">
                             {questions[current]?.options?.map((opt, idx) => (
                                 <button
@@ -356,7 +340,6 @@ export default function QuizPlayer() {
                             ))}
                         </div>
 
-                        {/* Actions */}
                         <div className="flex justify-between">
                             <button
                                 onClick={handlePrev}
@@ -399,12 +382,10 @@ export default function QuizPlayer() {
                     </div>
                 </>
             ) : (
-                // ✅ Quiz End Results
                 <>
                     <div className="text-center w-2/3 mx-auto my-4">
                         <h2 className="text-4xl font-bold mb-4">Your Quiz Results</h2>
                         <div className="w-full flex flex-col md:flex-row">
-                            {/* Text & Button Section */}
                             <div className="flex flex-col justify-center text-2xl text-start w-full md:w-1/3">
                                 <span>Total Questions: {questions.length}</span>
                                 <span>Correct Answers: {resultStats.correct}</span>
