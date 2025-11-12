@@ -31,7 +31,7 @@ const Page = () => {
       meta.content = description;
       document.head.appendChild(meta);
     }
-  }, []);         
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -152,8 +152,6 @@ const Page = () => {
     }
   };
 
-
-
   useEffect(() => {
     if (status === "loading") return;
 
@@ -187,10 +185,8 @@ const Page = () => {
         setLoading(false);
       }
     };
-
     fetchHistory();
   }, [session, status]);
-
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -221,8 +217,8 @@ const Page = () => {
       </div>
     );
   }
-
-  // Don't render dashboard if not authenticated
+  
+  // if not authenticated then dashboard doent render
   if (!session) {
     return null;
   }
@@ -252,8 +248,7 @@ const Page = () => {
           <div className="bg-gray-900 rounded-2xl p-5 shadow-md text-center">
             <h2 className="text-lg font-semibold">Quizzes Attempted</h2>
             <p className="text-3xl font-bold mt-2">{history.length}</p>
-           </div>
-
+          </div>
           <div className=" bg-gray-900 rounded-2xl p-5 shadow-md text-center">
             <h2 className="text-lg font-semibold">Average Score</h2>
             <p className="text-3xl font-bold mt-2">{avgScore}%</p>
@@ -345,7 +340,6 @@ const Page = () => {
                 const correctCount = item.questions.filter(q => q.status === "correct").length;
                 const total = item.totalQuestions;
                 const percentage = Math.round((correctCount / total) * 100);
-
                 return (<li key={idx} className="py-3 flex justify-between">
                   <span className="block w-32 truncate">{item.topic}</span>
                   <span className="flex gap-1.5">
@@ -369,8 +363,6 @@ const Page = () => {
             <button onClick={() => { router.push("/history") }} className="mt-4 w-full text-center bg-blue-500 hover:bg-blue-600 cursor-pointer p-2 rounded-xl font-semibold hover:opacity-90 transition">
               View Full History
             </button></>)}
-
-
         </div>
       </div>
     </>

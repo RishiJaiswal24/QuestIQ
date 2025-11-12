@@ -78,7 +78,20 @@ const Page = () => {
       signIn("github");
     }, 500);
   };
+  const handleGoogleLogin = async () => {
+    toast.info("Redirecting to Google login...", {
+      position: "bottom-left",
+      autoClose: 2000,
+      theme: "dark",
+      transition: Bounce,
+    });
 
+    setTimeout(() => {
+      signIn("google");
+    }, 500);
+  };
+
+  
   const handleGuestLogin = async () => {
     toast.info("Welcome to guest mode, redirecting...", {
       position: "bottom-left",
@@ -148,6 +161,7 @@ const Page = () => {
 
             <div className="flex flex-col gap-3">
               <button
+              onClick={handleGoogleLogin}
                 className="cursor-pointer flex items-center justify-center gap-3 bg-white text-gray-800 px-6 py-3 rounded-xl font-medium shadow-md hover:bg-gray-200 transition w-full"
               >
                 <img

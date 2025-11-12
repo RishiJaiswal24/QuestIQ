@@ -33,8 +33,7 @@ export default function About() {
           </h2>
           <p className="text-gray-300 text-lg leading-relaxed mb-8 text-center">
             QuestIQ lets users sign up, select a topic or domain, and instantly
-            generate quizzes with a mix of multiple-choice and subjective questions.
-            Your quiz data is saved securely in your account history, so you can
+            generate quizzes. Your quiz data is saved securely in your account history, so you can
             revisit your performance anytime. The platform’s goal is to make
             learning fun, smart, and personalized.
           </p>
